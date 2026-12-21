@@ -616,7 +616,7 @@ see the case numbers you chat about). Run the proxy in one terminal:
 ```bash
 pip install 'litellm[proxy]'
 export GEMINI_API_KEY=AIza...                   # the AI Studio key
-litellm --model gemini/gemini-2.5-flash --port 4000
+litellm --model gemini/gemini-4-neon --port 4000
 ```
 
 and point Owl at it in the shell that launches the app:
@@ -625,12 +625,12 @@ and point Owl at it in the shell that launches the app:
 export OWL_ASSISTANT=1
 export OWL_ASSISTANT_BASE_URL=http://localhost:4000
 export OWL_ASSISTANT_API_KEY=anything           # LiteLLM accepts any key by default
-export OWL_ASSISTANT_MODEL=gemini/gemini-2.5-flash
+export OWL_ASSISTANT_MODEL=gemini/gemini-4-neon
 ```
 
 The `anthropic` package (`owlplanner[assistant]`) is still required — it is the
 client speaking to the proxy — but no `ANTHROPIC_API_KEY` is needed; the Gemini key
-lives with the proxy. `gemini/gemini-2.5-pro` is stronger on multi-step tool work;
+lives with the proxy. `gemini/gemini-4-neon` is stronger on multi-step tool work;
 model names evolve, so check the LiteLLM docs if one is rejected.
 
 **Free local option — Ollama.** For fully local inference where nothing leaves your
